@@ -8,8 +8,6 @@ Fleetflow Live AI Hub is a logistics control tower for dispatch teams. It brings
 | [Terraform setup](#deploy-a-new-database-with-terraform) | Deploy Oracle from the FleetFlow project root. |
 | [Database schemas](schemas/) | Oracle, MongoDB, Azure SQL, and Databricks schema and seed files. |
 
-[Open the standalone HTML guide](README.html).
-
 ## What the application does
 
 1. **Find trips that need attention.** The Home dashboard and Dispatch Queue show the operator's assigned work. Shipment Orders supports finding, confirming, and holding orders.
@@ -18,7 +16,7 @@ Fleetflow Live AI Hub is a logistics control tower for dispatch teams. It brings
 
 The packaged runtime uses a React frontend and one Node.js/Express process for the browser app and API. It connects to Oracle through node-oracledb Thin pools. Oracle Deep Data Security (DDS) scopes protected records to the authenticated operator, and `FLEETFLOWUSER` owns the routing and approval data. Oracle views and links expose configured external sources to the application. The map and weather services are called from the browser. [Architecture diagram](FleetFlow_AI_DDS_TF/design/diagrams/architecture.png) · [Personas](FleetFlow_AI_DDS_TF/design/diagrams/personas.png) · [State diagram](FleetFlow_AI_DDS_TF/design/diagrams/statediagram.png)
 
-The overview draws on `FleetFlow_AI_Control_Tower_HLD-v0.01.md` and describes the standalone runtime supplied in this release.
+The overview draws on [FleetFlow_AI_Control_Tower_HLD-v0.01.md](Design/FleetFlow_AI_Control_Tower_HLD-v0.01.md) and describes the standalone runtime supplied in this release.
 
 ## What Terraform creates
 
@@ -28,7 +26,7 @@ The default apply creates **one OCI database and three Terraform provisioning re
 | --- | --- |
 | `oci_database_autonomous_database.logistics` | One Oracle Autonomous AI Database Serverless 26ai instance for OLTP in the configured OCI region and compartment. The default database name is `LOGISTICSDB`. It uses 4 ECPUs and 1,024 GB of storage with autoscaling disabled. Its public endpoint requires mutual TLS, a database wallet, and database credentials. |
 | `terraform_data.fleetflow_schema` | The `FLEETFLOWUSER` schema, transport and routing objects, approval records, DDS roles and grants, and vector worker objects. Demo transport and reference data load by default. |
-| `terraform_data.source_schema_compatibility` | Migration 038, which creates the compatibility configuration table and source lookup functions. |
+| `terraform_data.source_schema_compatibility` | After the base FleetFlow schema is installed, this step reproduces selected objects from the original `LOGISTICSDB` schema. It creates the `FSI_RUNTIME_CONFIG` table, installs a trip-summary embedding function and lookup functions for Azure SQL customers, Databricks trip risk, and MongoDB driver status, and makes `FF_AI_AGENT_REVIEW_CONTEXT.CREATED_BY_USERNAME` nullable. The lookups return `UNAVAILABLE` until their external sources are connected. [Migration SQL](schemas/oracle_atp/038_source_schema_compatibility.sql) |
 | `terraform_data.operator_passwords` | Initial sign-in passwords for the two demo operators. It initializes the indexer and driver adapter passwords when those workload users have no password. |
 | `terraform_data.routing_snapshot` | Optional restore of trip routing and summaries from a private snapshot supplied by the operator. |
 | `terraform_data.external_sources` | Optional Oracle links and projections for existing Azure SQL, MongoDB, and Databricks services. |
