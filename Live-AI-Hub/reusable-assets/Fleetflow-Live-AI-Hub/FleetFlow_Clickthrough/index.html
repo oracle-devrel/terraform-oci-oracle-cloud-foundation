@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A guided FleetFlow Live AI Hub Control Tower walkthrough.">
+  <title>FleetFlow Live AI Hub | Guided Click-through</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="wordmark" id="home-link" type="button" aria-label="Return to FleetFlow Live AI Hub demo home">
+      <span class="wordmark-mark" aria-hidden="true">↗</span>
+      <span>FleetFlow Live <strong>AI Hub</strong></span>
+    </button>
+    <p class="header-label">Logistics control tower · guided demo</p>
+  </header>
+
+  <main>
+    <section class="landing screen" id="welcome-screen" aria-labelledby="welcome-title">
+      <div class="intro-copy">
+        <p class="eyebrow">FleetFlow Live AI Hub · interactive walkthrough</p>
+        <h1 id="welcome-title">Dispatch with evidence.<br>Approve with confidence.</h1>
+        <p class="lede">Follow Morgan Operator 2’s FleetFlow workflow from Trip #119 through route approval, shipment confirmation, and grounded Fleet Knowledge answers.</p>
+        <div class="landing-actions">
+          <button class="primary-action" id="begin-button" type="button">Begin <span aria-hidden="true">→</span></button>
+          <button class="secondary-action" id="design-flow-button" type="button">Design <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <figure class="opening-visual">
+        <div class="image-window">
+          <img src="images/operator2/02-control-tower-trip-119.jpg" alt="FleetFlow Control Tower showing Operator 2’s Trip 119 routing work">
+        </div>
+        <figcaption>Control Tower · route decisions in one operational workspace</figcaption>
+      </figure>
+      <div class="screen-footer screen-footer--count-only">
+        <p class="screen-count" id="welcome-count">01 / 14</p>
+      </div>
+    </section>
+
+    <section class="walkthrough screen" id="walkthrough-screen" aria-labelledby="step-title" hidden>
+      <header class="step-header">
+        <div>
+          <p class="eyebrow" id="step-eyebrow">Route approval · 01</p>
+          <h1 id="step-title">Sign in to FleetFlow</h1>
+        </div>
+        <p class="step-count" id="step-count" aria-live="polite">02 / 14</p>
+      </header>
+      <div class="step-stage">
+        <div class="screenshot-frame" id="screenshot-frame">
+          <img id="step-image" src="images/operator2/01-operator2-sign-in.jpg" alt="FleetFlow Operator 2 sign-in screen">
+          <button class="click-action" id="step-action" type="button" aria-label="Continue to next step">
+            <span class="click-action-prompt">Click</span><span id="step-action-label">Sign in</span><span aria-hidden="true">→</span>
+          </button>
+          <aside class="guide-card" aria-live="polite">
+            <p class="guide-kind" id="guide-kind">Start here</p>
+            <p id="guide-instruction">Use the account in the recording, then select Sign in.</p>
+            <p class="guide-detail" id="guide-detail">The FleetFlow workspace opens with role-based operational views.</p>
+          </aside>
+        </div>
+      </div>
+      <footer class="step-footer">
+        <div class="progress"><span id="progress-value"></span></div>
+        <button class="primary-action compact" id="previous-button" type="button">← Previous</button>
+        <button class="primary-action primary-action--green compact" id="next-button" type="button">Next <span aria-hidden="true">→</span></button>
+      </footer>
+    </section>
+
+    <section class="landing screen" id="end-screen" aria-labelledby="end-title" hidden>
+      <div class="intro-copy">
+        <p class="eyebrow">FleetFlow AI · workflow complete</p>
+        <h1 id="end-title">Decision captured.<br>Evidence stays useful.</h1>
+        <p class="lede">The selected route, approval review, shipment status, and operator-scoped evidence stay connected—from dispatch execution to the next operational question.</p>
+        <button class="primary-action" id="return-home-button" type="button">return home <span aria-hidden="true">↩</span></button>
+      </div>
+      <figure class="opening-visual">
+        <div class="image-window">
+          <img src="images/operator2/12-knowledge-risk-answer.jpg" alt="Fleet Knowledge answer showing high-risk trips available to Operator 2">
+        </div>
+        <figcaption>Fleet Knowledge · grounded answers from approved evidence</figcaption>
+      </figure>
+      <div class="screen-footer">
+        <p>End of recorded FleetFlow workflow</p>
+        <p class="screen-count" id="end-count">14 / 14</p>
+      </div>
+    </section>
+
+    <section class="diagram-flow screen" id="diagram-flow-screen" aria-labelledby="diagram-title" hidden>
+      <header class="step-header diagram-header">
+        <div>
+          <p class="eyebrow" id="diagram-eyebrow">FleetFlow design · 01</p>
+          <h1 id="diagram-title">Personas and operating roles</h1>
+        </div>
+        <p class="step-count" id="diagram-count" aria-live="polite">01 / 03</p>
+      </header>
+      <div class="diagram-stage">
+        <img id="diagram-image" src="images/personas.png" alt="FleetFlow personas and operating roles">
+      </div>
+      <footer class="diagram-footer">
+        <button class="text-action" id="diagram-previous-button" type="button">← previous</button>
+        <button class="text-action home-action" id="diagram-home-button" type="button">return home ↩</button>
+        <button class="primary-action compact" id="diagram-next-button" type="button">next <span aria-hidden="true">→</span></button>
+      </footer>
+    </section>
+  </main>
+
+  <noscript>This click-through needs JavaScript to move between workflow screens.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
