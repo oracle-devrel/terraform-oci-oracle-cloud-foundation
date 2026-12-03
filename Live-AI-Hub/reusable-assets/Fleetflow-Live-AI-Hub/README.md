@@ -103,11 +103,3 @@ After applying the stack, download the new database's instance wallet and follow
 ## Set up MongoDB, Azure SQL, and Databricks
 
 Create or select a development environment in each service, then run the source provisioning script to create and verify the MongoDB collections and the Azure SQL and Databricks tables. Use `--seed` to load demo data in dedicated environments. Configure the Oracle links with the external sources configuration before enabling the linked catalog and lookup features in the application. [Source provisioning script](scripts/provision-sources.sh) · [External sources configuration example](external-sources.example.json)
-
-## Use GitHub and preview the docs
-
-From the extracted top-level directory, run `git init` to start a repository. The ignore rules exclude local credential files, wallets, generated builds, dependencies, Terraform state, plans, and private snapshots. Review staged files before uploading. The archive includes source and synthetic/example fixtures. Confirm your organization's sharing and licensing terms before making a public repository.
-
-GitHub renders the Markdown guides. Open `README.html` directly in a browser to read and navigate the guides offline.
-
-Run `npm run check:app-release` from `FleetFlow_AI_DDS_TF` to type-check, test, and build it. To check the Terraform configuration, run `terraform validate` from the FleetFlow project root after `terraform init`.
