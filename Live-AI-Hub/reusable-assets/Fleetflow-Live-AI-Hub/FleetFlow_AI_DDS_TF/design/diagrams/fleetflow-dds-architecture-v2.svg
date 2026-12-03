@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">FleetFlow streamlined standalone Deep Data Security architecture</title>
+  <desc id="desc">A simplified five-layer architecture: Dispatcher, FleetFlow web application, secure gateway, Oracle Deep Data Security data plane, and trusted evidence sources. Oracle APEX is not part of the stack.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fcfbf9"/><stop offset="1" stop-color="#f0ece7"/></linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#292522"/><stop offset="1" stop-color="#49413c"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#312a25" flood-opacity=".14"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 11 6 0 12z" fill="#70665f"/></marker>
+    <marker id="redArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 11 6 0 12z" fill="#b54537"/></marker>
+    <style>.t{font-family:Inter,Arial,sans-serif}.eyebrow{font-size:18px;letter-spacing:3px;font-weight:800}.title{font-size:43px;font-weight:800;letter-spacing:-1px}.head{font-size:28px;font-weight:800}.body{font-size:18px;font-weight:500}.small{font-size:15px;font-weight:700;letter-spacing:.5px}.card{fill:#fff;stroke:#ded6cf;stroke-width:2}.arrow{fill:none;stroke:#70665f;stroke-width:4;marker-end:url(#arrow)}.red{fill:none;stroke:#b54537;stroke-width:4;marker-end:url(#redArrow)}</style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#background)"/>
+  <rect x="72" y="54" width="1776" height="128" rx="24" fill="url(#header)" filter="url(#shadow)"/>
+  <text x="120" y="105" class="t eyebrow" fill="#e6b8af">FLEETFLOW · STANDALONE LOCAL ARCHITECTURE</text>
+  <text x="120" y="151" class="t title" fill="#fff">A clear human-to-data-security route-decision flow</text>
+  <text x="1798" y="107" class="t small" fill="#ece4df" text-anchor="end">2026-11-12 · Oracle APEX excluded</text>
+
+  <!-- primary flow -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="328" width="270" height="300" rx="22" class="card"/>
+    <rect x="100" y="328" width="270" height="12" rx="6" fill="#ca6a4e"/>
+    <circle cx="150" cy="404" r="28" fill="#f7e5df"/>
+    <path d="M135 421c4-19 26-19 30 0M150 396a11 11 0 1 0 0-22 11 11 0 0 0 0 22" fill="none" stroke="#a73c30" stroke-width="3" stroke-linecap="round"/>
+    <text x="192" y="401" class="t head" fill="#322d29">Dispatcher</text>
+    <text x="130" y="475" class="t body" fill="#625a54">Inspects live context</text>
+    <text x="130" y="507" class="t body" fill="#625a54">Chooses a route</text>
+    <text x="130" y="551" class="t small" fill="#a73c30">HUMAN APPROVAL</text>
+
+    <rect x="446" y="328" width="280" height="300" rx="22" class="card"/>
+    <rect x="446" y="328" width="280" height="12" rx="6" fill="#3c637d"/>
+    <text x="476" y="402" class="t head" fill="#322d29">FleetFlow UI</text>
+    <text x="476" y="441" class="t body" fill="#625a54">React + Vite</text>
+    <text x="476" y="476" class="t body" fill="#625a54">Control Tower</text>
+    <text x="476" y="511" class="t body" fill="#625a54">Fleet Knowledge</text>
+    <rect x="476" y="548" width="218" height="39" rx="19" fill="#eaf1f5"/>
+    <text x="585" y="573" class="t small" fill="#3c637d" text-anchor="middle">BROWSER-SAFE CONFIG</text>
+
+    <rect x="802" y="328" width="290" height="300" rx="22" class="card"/>
+    <rect x="802" y="328" width="290" height="12" rx="6" fill="#a73c30"/>
+    <text x="832" y="402" class="t head" fill="#322d29">Secure gateway</text>
+    <text x="832" y="441" class="t body" fill="#625a54">Local-direct / OCI IAM</text>
+    <text x="832" y="476" class="t body" fill="#625a54">Session + token boundary</text>
+    <text x="832" y="511" class="t body" fill="#625a54">Operator-scoped routes</text>
+    <rect x="832" y="548" width="229" height="39" rx="19" fill="#f8e9e5"/>
+    <text x="946" y="573" class="t small" fill="#a73c30" text-anchor="middle">SERVER-SIDE SECRETS</text>
+
+    <rect x="1168" y="276" width="330" height="404" rx="22" fill="#fff" stroke="#d9aaa1" stroke-width="3"/>
+    <rect x="1168" y="276" width="330" height="78" rx="22" fill="#8f2d23"/><path d="M1168 330h330v24h-330z" fill="#8f2d23"/>
+    <text x="1200" y="324" class="t head" fill="#fff">Oracle data plane</text>
+    <text x="1200" y="396" class="t small" fill="#a73c30">FLEETFLOWUSER</text>
+    <text x="1200" y="438" class="t body" fill="#322d29">Trip routing + approval data</text>
+    <text x="1200" y="473" class="t body" fill="#322d29">AI review + Fleet Knowledge</text>
+    <rect x="1200" y="518" width="266" height="77" rx="13" fill="#faeae6" stroke="#e5b9b0"/>
+    <text x="1220" y="550" class="t head" font-size="22" fill="#7d251d">Oracle DDS</text>
+    <text x="1220" y="577" class="t small" fill="#7d251d">END-USER CONTEXT + DATA GRANTS</text>
+
+    <rect x="1574" y="328" width="246" height="300" rx="22" class="card"/>
+    <rect x="1574" y="328" width="246" height="12" rx="6" fill="#5c866c"/>
+    <text x="1604" y="402" class="t head" fill="#322d29">Evidence</text>
+    <text x="1604" y="441" class="t body" fill="#625a54">ArcGIS + weather</text>
+    <text x="1604" y="476" class="t body" fill="#625a54">Azure SQL</text>
+    <text x="1604" y="511" class="t body" fill="#625a54">Databricks + MongoDB</text>
+    <text x="1604" y="554" class="t small" fill="#4c755c">READ-ONLY CONTEXT</text>
+  </g>
+  <path d="M370 478H428" class="arrow"/><path d="M726 478H784" class="arrow"/><path d="M1092 478H1150" class="red"/><path d="M1574 478H1516" class="arrow"/>
+
+  <!-- three design rules -->
+  <text x="100" y="762" class="t eyebrow" fill="#786c64">DESIGN RULES</text>
+  <g>
+    <rect x="100" y="797" width="516" height="126" rx="18" fill="#fff" stroke="#dcd3cc" stroke-width="2"/>
+    <circle cx="146" cy="857" r="18" fill="#f8e8e4"/><text x="146" y="864" class="t head" fill="#a73c30" text-anchor="middle">1</text>
+    <text x="183" y="844" class="t head" font-size="23" fill="#322d29">DDS decides data access</text>
+    <text x="183" y="877" class="t body" fill="#625a54">The browser never decides rows or protected fields.</text>
+    <rect x="702" y="797" width="516" height="126" rx="18" fill="#fff" stroke="#dcd3cc" stroke-width="2"/>
+    <circle cx="748" cy="857" r="18" fill="#e8f0f3"/><text x="748" y="864" class="t head" fill="#3c637d" text-anchor="middle">2</text>
+    <text x="785" y="844" class="t head" font-size="23" fill="#322d29">AI advises; people approve</text>
+    <text x="785" y="877" class="t body" fill="#625a54">A route decision needs an explicit human action.</text>
+    <rect x="1304" y="797" width="516" height="126" rx="18" fill="#fff" stroke="#dcd3cc" stroke-width="2"/>
+    <circle cx="1350" cy="857" r="18" fill="#edf4ef"/><text x="1350" y="864" class="t head" fill="#4c755c" text-anchor="middle">3</text>
+    <text x="1387" y="844" class="t head" font-size="23" fill="#322d29">Evidence stays traceable</text>
+    <text x="1387" y="877" class="t body" fill="#625a54">Reviews retain sources, route, and approver comments.</text>
+  </g>
+  <text x="960" y="991" class="t small" fill="#786c64" text-anchor="middle">Current route approvals do not select or store a DDS agent attribution.</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "azure_sql": {
+    "hostname": "demo.database.windows.net",
+    "database": "fleetflow",
+    "username": "fleetflow_federation"
+  },
+  "mongodb": {
+    "hostname": "demo-shard-00-00.example.mongodb.net",
+    "username": "fleetflow_federation"
+  },
+  "databricks": {
+    "workspace_url": "https://adb-1234567890123456.12.azuredatabricks.net",
+    "catalog": "fleetflow_demo",
+    "client_id": "replace_with_databricks_service_principal_application_id",
+    "azure_storage_account": "fleetflowstorage"
+  }
+}

@@ -1,0 +1,297 @@
+.dds-login { display: grid; min-height: 100vh; place-items: center; padding: 24px; background: radial-gradient(circle at top right, #1d67c4 0, #081b37 44%, #031329 100%); transition: background 180ms ease; }
+.dds-login-content { display: grid; width: min(640px, 100%); gap: 14px; }
+.dds-login-card { box-sizing: border-box; width: 100%; border: 1px solid #ffffff25; border-radius: 18px; padding: 38px; color: #e8f1ff; background: #0c274bd9; box-shadow: 0 25px 70px #00000055; transition: color 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.dds-login-truck-scene { position: relative; overflow: hidden; height: 58px; border: 1px solid #ffffff24; border-radius: 12px; background: linear-gradient(180deg, #17406c 0%, #0c274b 100%); box-shadow: inset 0 1px #ffffff12; }.dds-login-tree { position: absolute; z-index: 0; bottom: 28px; width: 5px; height: 13px; border-radius: 2px; background: #5a4533; }.dds-login-tree::before { position: absolute; right: -7px; bottom: 7px; left: -7px; width: 19px; height: 22px; border-radius: 52% 48% 46% 54%; content: ''; background: linear-gradient(135deg, #4d7d37, #2d5c39); clip-path: polygon(50% 0, 100% 72%, 77% 72%, 100% 100%, 0 100%, 23% 72%, 0 72%); }.dds-login-tree-one { left: 8%; transform: scale(.72); }.dds-login-tree-two { left: 25%; transform: scale(.95); }.dds-login-tree-three { left: 67%; transform: scale(.72); }.dds-login-tree-four { left: 87%; transform: scale(1.05); }.dds-login-road { position: absolute; z-index: 1; right: 0; bottom: 4px; left: 0; height: 26px; border-top: 3px solid #5f89b8; border-bottom: 3px solid #5f89b8; background: #263b50; box-shadow: 0 -1px 0 #071a37, 0 1px 0 #071a37; }.dds-login-road::before { position: absolute; top: 10px; right: 0; bottom: 0; left: 0; height: 3px; content: ''; background: repeating-linear-gradient(90deg, #d9ecff 0 19px, transparent 19px 43px); }.dds-login-animated-truck { position: absolute; z-index: 2; bottom: 6px; left: -52px; width: 44px; height: 44px; color: #8cc7ff; filter: drop-shadow(0 3px 3px #0000004d); animation: dds-login-truck-drive 6.4s linear infinite; }.dds-login-truck-icon { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }.dds-login-truck-headlight { position: absolute; z-index: 0; top: 20px; left: 35px; width: 27px; height: 10px; background: linear-gradient(90deg, rgba(255, 246, 188, .88), rgba(255, 246, 188, 0)); clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 70%); filter: blur(1px); }.dds-login-lock-icon { width: 25px; height: 25px; flex: 0 0 25px; color: #8cc7ff; }
+@keyframes dds-login-truck-drive { from { left: -52px; } to { left: calc(100% + 12px); } }
+.dds-login-topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.dds-login-card .eyebrow { color: #8cc7ff; }.dds-login-card h1 { display: flex; align-items: center; gap: 10px; margin: 18px 0 11px; color: #fff; font-size: 29px; }.dds-login-card p { color: #c9dcf8; font-size: 14px; line-height: 1.65; }.dds-login-sign-in-intro { white-space: nowrap; }.dds-login-card .approve-action { width: 100%; margin-top: 25px; font-size: 13px; }.dds-login-card small { display: block; margin-top: 16px; color: #9db8dd; font-size: 11px; line-height: 1.45; }
+.dds-login-theme { display: grid; gap: 5px; color: #c9dcf8; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.dds-login-theme select { min-width: 130px; border: 1px solid #ffffff40; border-radius: 7px; padding: 8px 28px 8px 10px; color: #f5f8ff; background: #092142; font: inherit; font-size: 12px; letter-spacing: 0; }
+.dds-login-theme select:focus-visible { outline: 2px solid #8cc7ff; outline-offset: 2px; }
+.dds-local-login-form { display: grid; gap: 13px; margin-top: 20px; }
+.dds-local-login-form label { display: grid; gap: 6px; color: #c9dcf8; font-size: 11px; font-weight: 700; }
+.dds-local-login-form input { box-sizing: border-box; width: 100%; border: 1px solid #ffffff40; border-radius: 7px; padding: 10px; color: #f5f8ff; background: #092142; font: inherit; font-size: 13px; }
+.dds-local-login-form input:focus-visible { outline: 2px solid #8cc7ff; outline-offset: 2px; }
+.dds-local-login-form .approve-action { margin-top: 7px; }
+.dds-login-error { margin: 0; border: 1px solid #ff9c9c80; border-radius: 7px; padding: 9px 10px; color: #ffe0e0 !important; background: #811d2d66; font-size: 12px !important; }
+.dds-login-oracle-redwood { position: relative; isolation: isolate; overflow: hidden; background: #f1efed; }
+.dds-login-oracle-redwood::before, .dds-login-oracle-redwood::after { position: absolute; z-index: -1; display: block; content: ''; border-radius: 50%; }
+.dds-login-oracle-redwood::before { width: min(48vw, 590px); aspect-ratio: 1; top: min(-21vw, -180px); right: min(-14vw, -100px); background: #f1b13f; opacity: .78; }
+.dds-login-oracle-redwood::after { width: min(42vw, 500px); aspect-ratio: 1; bottom: min(-24vw, -230px); left: min(-15vw, -110px); background: #c2d4d4; opacity: .9; }
+.dds-login-oracle-redwood .dds-login-truck-scene { border-color: #c2d4d4; background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(226, 237, 237, .88)); box-shadow: inset 0 1px #fff; }.dds-login-oracle-redwood .dds-login-tree { background: #6c5140; }.dds-login-oracle-redwood .dds-login-tree::before { background: linear-gradient(135deg, #5f8b50, #37633d); }.dds-login-oracle-redwood .dds-login-road { border-color: #c2d4d4; background: #556367; box-shadow: 0 -1px 0 #3c4545, 0 1px 0 #3c4545; }.dds-login-oracle-redwood .dds-login-road::before { background-image: repeating-linear-gradient(90deg, #f1b13f 0 19px, transparent 19px 43px); }.dds-login-oracle-redwood .dds-login-animated-truck, .dds-login-oracle-redwood .dds-login-lock-icon { color: #c74634; }
+.dds-login-oracle-redwood .dds-login-card { border-color: #c2d4d4; color: #3c4545; background: #fff; box-shadow: 0 24px 54px rgba(60, 69, 69, .16); }
+.dds-login-oracle-redwood .dds-login-card .eyebrow { color: #c74634; }
+.dds-login-oracle-redwood .dds-login-card h1 { color: #3c4545; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.02em; }
+.dds-login-oracle-redwood .dds-login-card p, .dds-login-oracle-redwood .dds-login-card small { color: #697778; }
+.dds-login-oracle-redwood .dds-login-theme, .dds-login-oracle-redwood .dds-local-login-form label { color: #3c4545; }
+.dds-login-oracle-redwood .dds-login-theme select, .dds-login-oracle-redwood .dds-local-login-form input { border-color: #c2d4d4; color: #3c4545; background: #fff; }
+.dds-login-oracle-redwood .dds-login-theme select:focus-visible, .dds-login-oracle-redwood .dds-local-login-form input:focus-visible { outline-color: #c74634; }
+.dds-login-oracle-redwood .dds-login-error { border-color: rgba(199, 70, 52, .35); color: #8f271f !important; background: #fff3f1; }
+.dds-login-oracle-redwood .dds-login-card .approve-action { color: #fff; background: #3c4545; }
+.dds-login-oracle-redwood .dds-login-card .approve-action:hover { background: #697778; }
+.dds-login-oracle-redwood .dds-login-card .approve-action:focus-visible { outline: 2px solid #f1b13f; outline-offset: 3px; }
+@media (max-width: 620px) { .dds-login-card { padding: 28px 24px; }.dds-login-topline { align-items: flex-start; }.dds-login-sign-in-intro { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { .dds-login-animated-truck { left: calc(50% - 22px); animation: none; } }
+.dds-session { display: grid; gap: 8px; margin-top: auto; padding: 15px 12px 0; border-top: 1px solid #ffffff24; color: #aac3e0; font-size: 10px; line-height: 1.4; }.dds-session b { display: block; overflow: hidden; color: #f1f7ff; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }.dds-session button { justify-self: start; border: 0; padding: 0; color: #7fc0ff; background: transparent; font-size: 11px; }
+.dds-source-bar { border-color: #b8dfdc; color: #166d69; background: #effbf9; }.employees-page .crm-data-panel { margin-top: 18px; }.employees-page .crm-table td:nth-child(7) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sidebar-collapsed .sidebar .dds-session { display: none; }
+
+.control-tower-page-header { gap: 20px; margin-bottom: 16px; }.control-tower-header-right { display: grid; justify-items: end; gap: 10px; }.dds-session-header { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; border: 0; color: var(--rw-neutral-90); font-size: 11px; line-height: 1.25; }.dds-session-header b { display: inline; max-width: 180px; color: var(--rw-neutral-130); font-size: 12px; text-overflow: ellipsis; vertical-align: baseline; }.dds-session-header button { justify-self: auto; border: 1px solid var(--rw-neutral-40); border-radius: 6px; padding: 6px 9px; color: var(--rw-red-80); background: var(--rw-neutral-0); font-size: 11px; font-weight: 700; }.dds-session-header button:hover { border-color: var(--rw-red-70); background: var(--rw-neutral-10); }.dds-session-header button:last-child { border-color: var(--rw-red-70); color: #fff; background: var(--rw-red-80); }.dds-session-header button:last-child:hover { background: var(--rw-red-90); }
+.dds-agent-progress { width: min(460px, 100%); }.dds-agent-progress .live-data-fetch-progress { margin-top: 12px; }.dds-agent-loading { display: grid; justify-items: center; gap: 5px; }.dds-agent-loading > b { color: var(--rw-neutral-130); font-size: 13px; }.dds-agent-loading > p { margin: 0; }
+
+/* Home session actions sit on a light surface: retain the Redwood slate
+   hierarchy rather than inheriting the white sidebar-account treatment. */
+.home-session-header, .home-session-header span, .home-session-header b { color: #000; }
+.dds-app-oracle-redwood .dds-session.home-session-header, .dds-app-oracle-redwood .dds-session.home-session-header span, .dds-app-oracle-redwood .dds-session.home-session-header b { color: #000; }
+.dds-session-header button:last-child { border-color: #3c4545; color: #fff; background: #3c4545; }
+.dds-session-header button:last-child:hover { border-color: #697778; background: #697778; }
+.dds-app-oracle-redwood .dds-session-header button:last-child { border-color: #3c4545; color: #fff; background: #3c4545; }
+.dds-app-oracle-redwood .dds-session-header button:last-child:hover { border-color: #697778; background: #697778; }
+.dds-session-header button { border-color: #3c4545; color: #fff; background: #3c4545; }
+.dds-session-header button:hover { border-color: #697778; color: #fff; background: #697778; }
+.dds-app-oracle-redwood .dds-session-header button { border-color: #3c4545; color: #fff; background: #3c4545; }
+.dds-app-oracle-redwood .dds-session-header button:hover { border-color: #697778; color: #fff; background: #697778; }
+
+
+/* Deep Blue is a full application theme, carried over from the login choice. */
+.app-shell.dds-app-deep-blue {
+  --rw-neutral-0: #ffffff;
+  --rw-neutral-10: #f7faff;
+  --rw-neutral-20: #edf3fa;
+  --rw-neutral-30: #e4edf7;
+  --rw-neutral-40: #d3e0ef;
+  --rw-neutral-60: #a8bdd4;
+  --rw-neutral-90: #5e7390;
+  --rw-neutral-110: #334a68;
+  --rw-neutral-130: #1d3352;
+  --rw-neutral-150: #102541;
+  --rw-red-70: #1976e8;
+  --rw-red-80: #1266ce;
+  --rw-red-90: #0a4fa9;
+  --bg: #edf3fa;
+  --surface: #ffffff;
+  --surface-2: #f7faff;
+  --surface-3: #e4edf7;
+  --line: rgba(37, 75, 119, .17);
+  --text: #102541;
+  --muted: #5e7390;
+  --accent: #1976e8;
+  --accent-dark: #1266ce;
+  --accent-soft: rgba(25, 118, 232, .12);
+  --glass-highlight: rgba(255, 255, 255, .9);
+  --glass-shadow: rgba(16, 37, 65, .16);
+  --shadow: 0 12px 32px rgba(16, 37, 65, .12);
+  --rw-focus-ring: 0 0 0 3px rgba(25, 118, 232, .24);
+  color-scheme: light;
+  color: #102541;
+  background: linear-gradient(180deg, #f3f7fc 0%, #edf3fa 60%, #e8f0f9 100%);
+}
+.dds-app-deep-blue .sidebar {
+  color: #eaf3ff;
+  background: linear-gradient(180deg, #071a37 0%, #03132b 100%);
+}
+.dds-app-deep-blue .nav-item { color: #d9e7fb; }
+.dds-app-deep-blue .nav-item.active { color: #fff; background: linear-gradient(90deg, #0878f6, #1266da); box-shadow: 0 8px 15px #00132f66; }
+.dds-app-deep-blue .nav-icon { color: #cbe0ff; text-shadow: none; }
+.dds-app-deep-blue .nav-item.active .nav-icon { color: #fff; }
+.dds-app-deep-blue .navigation-parent.active-parent .nav-icon,
+.dds-app-deep-blue .nav-item:hover .nav-icon { color: #a9d2ff; }
+.dds-app-deep-blue .sidebar-card { border-color: #2e527e; background: linear-gradient(140deg, #0d2c52, #07203c); }
+.dds-app-deep-blue .sidebar-card p { color: #aac3e0; }
+.dds-app-deep-blue .sidebar-card button { border-color: #1576e9; color: #75baff; }
+.dds-app-deep-blue .main-content { background: transparent; }
+.dds-app-deep-blue .brand-mark { background: linear-gradient(135deg, #2b95ff, #0064e9); box-shadow: 0 4px 12px rgba(0, 100, 233, .34); }
+.dds-app-deep-blue .sidebar-toggle { color: #1266ce; }
+.dds-app-deep-blue .sidebar-toggle:hover { border-color: #1976e8; background: #f1f7ff; }
+.dds-app-deep-blue h1,
+.dds-app-deep-blue h2,
+.dds-app-deep-blue h3,
+.dds-app-deep-blue .section-title h2,
+.dds-app-deep-blue .copilot-heading h3 { color: #102541; }
+.dds-app-deep-blue .page-header p,
+.dds-app-deep-blue .kpi-label { color: #5e7390; }
+.dds-app-deep-blue .outline-button { border-color: #1976e8; color: #1266ce; }
+.dds-app-deep-blue .outline-button:hover,
+.dds-app-deep-blue .select-button:hover,
+.dds-app-deep-blue .icon-button:hover { border-color: #1976e8; color: #1266ce; background: #f1f7ff; }
+.dds-app-deep-blue .notification-dot { background: #1976e8; }
+.dds-app-deep-blue .sidebar-card button:hover { background: rgba(255, 255, 255, .1); }
+.dds-app-deep-blue .home-hero { border-left-color: #1976e8; background: linear-gradient(105deg, #f1f7ff, #fff 63%); }
+.dds-app-deep-blue .fleet-knowledge-chat-header { background: radial-gradient(circle at 86% 15%, rgba(94, 169, 255, .38), transparent 31%), linear-gradient(125deg, #102541, #0a4fa9 60%, #1976e8); }
+.dds-app-deep-blue .fleet-knowledge-chat-title h2 { color: #fff; }
+.dds-app-deep-blue .fleet-knowledge-context { border-bottom-color: rgba(25, 118, 232, .16); background: #f0f6ff; }
+.dds-app-deep-blue .fleet-knowledge-conversation { background: linear-gradient(180deg, #fbfdff, #f7faff); }
+.dds-app-deep-blue .route-agent-selected-route { border-color: rgba(25, 118, 232, .26); border-left-color: #1976e8; background: #f3f8ff; }
+.dds-app-deep-blue .route-agent-route-buttons button:hover,
+.dds-app-deep-blue .route-agent-route-buttons button.selected { border-color: #1976e8; color: #1266ce; background: #f1f7ff; }
+.dds-app-deep-blue .route-agent-route-buttons button.primary-route,
+.dds-app-deep-blue .route-agent-route-buttons button.primary-route.selected { color: #fff; background: #1976e8; }
+.dds-app-deep-blue .home-carousel-header { background: linear-gradient(135deg, #f7faff, #fff); }
+.dds-app-deep-blue .home-carousel-viewport { background: #f7faff; }
+
+/* Keep color-coded navigation icons legible in the Deep Blue theme. */
+.dds-app-deep-blue .sidebar .nav-icon { color: #fff; text-shadow: none; }
+.dds-app-deep-blue .sidebar .nav-item:hover .nav-icon,
+.dds-app-deep-blue .sidebar .nav-item.active .nav-icon,
+.dds-app-deep-blue .sidebar .navigation-parent.active-parent .nav-icon { color: #fff; }
+
+/* Oracle Redwood: Slate navigation and Neutral 30 workspace, with Oracle Red
+   used as a precise brand accent rather than a dominant menu fill. */
+.app-shell.dds-app-oracle-redwood {
+  --rw-neutral-0: #ffffff;
+  --rw-neutral-10: #faf9f8;
+  --rw-neutral-20: #f1efed;
+  --rw-neutral-30: #e7e4e0;
+  --rw-neutral-40: #c2d4d4;
+  --rw-neutral-60: #9caaaa;
+  --rw-neutral-90: #697778;
+  --rw-neutral-110: #535e5f;
+  --rw-neutral-130: #3c4545;
+  --rw-neutral-150: #273030;
+  --rw-red-70: #c74634;
+  --rw-red-80: #ad3a2c;
+  --rw-red-90: #8f271f;
+  --bg: #f1efed;
+  --surface: #ffffff;
+  --surface-2: #faf9f8;
+  --surface-3: #e7e4e0;
+  --line: rgba(60, 69, 69, .18);
+  --text: #273030;
+  --muted: #697778;
+  --accent: #c74634;
+  --accent-dark: #ad3a2c;
+  --accent-soft: rgba(199, 70, 52, .1);
+  --glass-highlight: rgba(255, 255, 255, .9);
+  --glass-shadow: rgba(60, 69, 69, .16);
+  --shadow: 0 12px 32px rgba(60, 69, 69, .12);
+  --rw-focus-ring: 0 0 0 3px rgba(199, 70, 52, .24);
+  color-scheme: light;
+  color: #273030;
+  background: #f1efed;
+}
+.dds-app-oracle-redwood .sidebar { color: #f1efed; background: #3c4545; }
+.dds-app-oracle-redwood .brand { color: #fff; }
+.dds-app-oracle-redwood .brand-mark { background: #c74634; box-shadow: none; }
+.dds-app-oracle-redwood .nav-item { color: #f1efed; }
+.dds-app-oracle-redwood .nav-item:hover { background: rgba(255, 255, 255, .1); }
+.dds-app-oracle-redwood .nav-item.active { color: #3c4545; background: #f1efed; box-shadow: none; }
+.dds-app-oracle-redwood .nav-item.active::before { position: absolute; top: 8px; bottom: 8px; left: 0; width: 3px; border-radius: 0 3px 3px 0; content: ''; background: #c74634; }
+.dds-app-oracle-redwood .sidebar .nav-icon { color: #c2d4d4; text-shadow: none; }
+.dds-app-oracle-redwood .sidebar .nav-item:hover .nav-icon, .dds-app-oracle-redwood .sidebar .navigation-parent.active-parent .nav-icon { color: #f1b13f; }
+.dds-app-oracle-redwood .sidebar .nav-item.active .nav-icon { color: var(--rw-neutral-0); }
+.dds-app-oracle-redwood .sidebar-card { border-color: #697778; background: rgba(255, 255, 255, .06); }
+.dds-app-oracle-redwood .sidebar-card p, .dds-app-oracle-redwood .dds-session { color: #c2d4d4; }
+.dds-app-oracle-redwood .sidebar-card button { border-color: #c2d4d4; color: #f1efed; }
+.dds-app-oracle-redwood .sidebar-card button:hover { background: rgba(255, 255, 255, .1); }
+.dds-app-oracle-redwood .dds-session { border-top-color: rgba(194, 212, 212, .45); }
+.dds-app-oracle-redwood .dds-session b { color: #fff; }
+.dds-app-oracle-redwood .dds-session button { color: #f1b13f; }
+/* The signed-in header is rendered on a light page surface in every theme. */
+.dds-session.dds-session-header, .dds-session.dds-session-header span, .dds-session.dds-session-header b, .dds-app-oracle-redwood .dds-session.dds-session-header, .dds-app-oracle-redwood .dds-session.dds-session-header span, .dds-app-oracle-redwood .dds-session.dds-session-header b { color: #000; }
+.dds-session.dds-session-header button, .dds-app-oracle-redwood .dds-session.dds-session-header button { color: #fff; }
+.dds-session.dds-session-header button:hover, .dds-app-oracle-redwood .dds-session.dds-session-header button:hover { color: #fff; }
+.dds-app-oracle-redwood .sidebar-toggle { color: #c74634; }
+.dds-app-oracle-redwood .sidebar-toggle:hover { border-color: #c74634; background: #f1efed; }
+.dds-app-oracle-redwood .main-content { background: transparent; }
+
+/* Keep the agent card in the rail, then promote that same live component into a readable dialog. */
+.fleetflow-route-agent:not([open]) { display: block; position: static; inset: auto; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; }
+.fleetflow-route-agent[open] { position: fixed; inset: 0; width: 90vw; height: min(92vh, 1100px); max-width: none; max-height: calc(100dvh - 40px); margin: auto; padding: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.fleetflow-route-agent[open]::backdrop { background: rgba(14, 27, 45, .66); backdrop-filter: blur(2px); }
+.fleetflow-route-agent[open] .fleetflow-route-agent-header { position: sticky; z-index: 2; top: 0; }
+.route-agent-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.route-agent-details-button, .route-agent-dialog-close { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; border: 1px solid #c2d4d4; border-radius: 6px; padding: 6px 10px; color: #fff; background: rgba(255, 255, 255, .06); font: inherit; font-size: 10px; font-weight: 700; }
+.route-agent-details-button:hover, .route-agent-dialog-close:hover { border-color: #f1efed; background: #697778; }
+.route-agent-dialog-close { display: none; }
+.fleetflow-route-agent[open] .route-agent-details-button { display: none; }
+.fleetflow-route-agent[open] .route-agent-dialog-close { display: inline-flex; }
+.route-agent-dialog-close > span:first-child { font-size: 18px; font-weight: 400; line-height: 12px; }
+.route-agent-cost-breakdown { border-bottom: 1px solid var(--rw-neutral-30); padding: 0 18px 15px; }
+.route-agent-cost-toggle { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; border: 0; padding: 16px 0; color: var(--rw-neutral-110); background: transparent; text-align: left; }
+.route-agent-cost-toggle h3 { margin-top: 4px; color: var(--rw-neutral-130); font-size: 14px; }
+.route-agent-cost-toggle p { margin-top: 4px; color: var(--rw-neutral-90); font-size: 10px; line-height: 1.45; }
+.route-agent-cost-toggle > span { flex: none; color: var(--rw-red-80); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.route-agent-cost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.route-agent-cost-card { min-width: 0; border: 1px solid var(--rw-neutral-40); border-radius: 9px; padding: 13px; color: var(--rw-neutral-110); background: var(--rw-neutral-0); }
+.route-agent-weather-route-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 11px; }
+.route-agent-weather-route-card { min-width: 0; border: 1px solid var(--rw-neutral-30); border-radius: 8px; padding: 10px; background: var(--rw-neutral-0); }.route-agent-weather-route-card.selected { border-color: #697778; box-shadow: 0 0 0 2px rgba(194, 212, 212, .5); }
+.route-agent-weather-route-card > header { margin-bottom: 8px; }.route-agent-weather-route-card h4 { margin: 4px 0 0; color: var(--rw-neutral-130); font-size: 11px; }
+.fleetflow-route-agent[open] .route-agent-weather-route-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.route-agent-cost-card.selected { border-color: var(--rw-red-70); box-shadow: 0 0 0 2px var(--accent-soft); }
+.route-agent-cost-card > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.route-agent-cost-card h4 { margin: 4px 0 0; color: var(--rw-neutral-130); font-size: 13px; }
+.route-agent-cost-selected { flex: none; border-radius: 10px; padding: 4px 7px; color: var(--rw-red-80); background: var(--accent-soft); font-size: 9px; }
+.route-agent-cost-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 13px 0; }
+.route-agent-cost-facts span { min-width: 0; border-radius: 6px; padding: 8px; background: var(--rw-neutral-10); }
+.route-agent-cost-facts small { display: block; margin-bottom: 3px; color: var(--rw-neutral-90); font-size: 8px; text-transform: uppercase; }
+.route-agent-cost-facts b { color: var(--rw-neutral-130); font-size: 11px; }
+.route-agent-cost-card dl { display: grid; gap: 7px; margin: 0; }
+.route-agent-cost-card dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 9px; line-height: 1.35; }
+.route-agent-cost-card dt { color: var(--rw-neutral-90); }
+.route-agent-cost-card dd { flex: none; margin: 0; color: var(--rw-neutral-130); font-weight: 700; }
+.route-agent-cost-card dl > .route-agent-cost-total { margin-top: 3px; border-top: 1px solid var(--rw-neutral-30); padding-top: 9px; font-size: 11px; font-weight: 700; }
+.route-agent-cost-total dt, .route-agent-cost-total dd { color: var(--rw-red-80); }
+.route-agent-cost-weather { display: grid; gap: 6px; margin-top: 11px; border-top: 1px dashed var(--rw-neutral-30); padding-top: 10px; }.route-agent-cost-weather-label { color: var(--rw-neutral-90); font-size: 8px; font-weight: 700; letter-spacing: .45px; }.route-agent-cost-weather-loading { margin: 0; color: var(--rw-neutral-90); font-size: 9px; }
+.fleetflow-route-agent:not([open]) .route-agent-cost-grid { grid-template-columns: 1fr; }
+.live-data-fetch-progress { margin-top: 9px; }
+.live-data-fetch-progress p { margin: 0; color: var(--rw-neutral-110); font-size: 10px; line-height: 1.4; }
+.live-data-fetch-track { height: 6px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: var(--rw-neutral-30); }
+.live-data-fetch-track i { display: block; width: 46%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--rw-teal-70), var(--rw-green-70), var(--rw-teal-70)); background-size: 200% 100%; animation: fleetflow-live-data-progress 1.2s ease-in-out infinite; }
+@keyframes fleetflow-live-data-progress { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+.route-advisor-cost-details { margin-top: 10px; border: 1px solid var(--rw-neutral-40); border-radius: 8px; padding: 11px; background: var(--rw-neutral-10); }
+.route-advisor-cost-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.route-advisor-cost-heading h4 { margin: 4px 0 0; color: var(--rw-neutral-130); font-size: 12px; }
+.route-advisor-cost-heading > b { flex: none; color: var(--rw-red-80); font-size: 13px; }
+.route-advisor-cost-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+.route-advisor-cost-facts span { min-width: 0; border-radius: 5px; padding: 7px; background: var(--rw-neutral-0); }
+.route-advisor-cost-facts small { display: block; margin-bottom: 2px; color: var(--rw-neutral-90); font-size: 8px; text-transform: uppercase; }
+.route-advisor-cost-facts b { color: var(--rw-neutral-130); font-size: 10px; }
+.route-advisor-cost-details > small { display: block; color: var(--rw-neutral-90); font-size: 8px; line-height: 1.4; }
+.route-agent-authorized-agents { min-width: 0; border: 1px solid var(--rw-neutral-30); border-radius: 8px; padding: 13px; background: var(--rw-neutral-0); }
+.route-agent-authorized-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.route-agent-authorized-heading h3 { margin-top: 4px; color: var(--rw-neutral-130); font-size: 13px; }
+.route-agent-authorized-heading p { margin-top: 4px; color: var(--rw-neutral-90); font-size: 10px; line-height: 1.4; }
+.route-agent-authorized-heading > b { flex: none; border-radius: 12px; padding: 5px 8px; color: var(--rw-red-80); background: var(--accent-soft); font-size: 9px; }
+.route-agent-authorized-table-wrap { max-height: 330px; overflow: auto; border: 1px solid var(--rw-neutral-30); border-radius: 6px; }
+.route-agent-authorized-table { width: 100%; min-width: 950px; }
+.route-agent-authorized-table td:first-child, .route-agent-authorized-table th:first-child { width: 58px; text-align: center; }
+.route-agent-authorized-table input[type="radio"] { width: 16px; height: 16px; accent-color: var(--rw-red-70); }
+.route-agent-authorized-table tr.selected td { background: var(--accent-soft); }
+.route-agent-agents-state { padding: 18px; color: var(--rw-neutral-90); font-size: 11px; text-align: center; }
+.route-agent-agents-state.error { color: var(--rw-red-80); }
+.route-agent-agents-state button { margin-top: 9px; border: 1px solid var(--rw-neutral-40); border-radius: 5px; padding: 6px 12px; color: var(--rw-red-80); background: var(--rw-neutral-0); font: inherit; font-size: 10px; font-weight: 700; }
+.route-agent-selected-agent, .route-agent-agent-required { margin-top: 9px; color: var(--rw-neutral-90); font-size: 10px; line-height: 1.4; }
+.route-agent-selected-agent b { color: var(--rw-neutral-130); }
+.route-agent-agent-required { margin: 10px 0 4px; color: var(--rw-red-80); font-weight: 700; }
+
+/* Keep Planner emphasis in the Slate and Brand Yellow palette. Red remains
+   reserved for explicit error states rather than normal controls or labels. */
+.fleetflow-route-agent .route-agent-cost-toggle > span { color: #697778; }
+.fleetflow-route-agent .route-agent-cost-card.selected { border-color: #697778; box-shadow: 0 0 0 2px rgba(194, 212, 212, .7); }
+.fleetflow-route-agent .route-agent-cost-selected, .fleetflow-route-agent .route-agent-authorized-heading > b { color: #3c4545; background: #f1efed; }
+.fleetflow-route-agent .route-agent-cost-total dt, .fleetflow-route-agent .route-agent-cost-total dd { color: #3c4545; }
+.fleetflow-route-agent .route-agent-authorized-table input[type="radio"] { accent-color: #697778; }
+.fleetflow-route-agent .route-agent-authorized-table tr.selected td { background: #f1efed; }
+.fleetflow-route-agent .route-agent-agents-state button { border-color: #697778; color: #3c4545; background: #fff; }
+.fleetflow-route-agent .route-agent-agents-state button:hover { background: #f1efed; }
+.fleetflow-route-agent .route-agent-agent-required { color: #697778; }
+.fleetflow-route-agent .route-advisor-cost-heading > b { color: #3c4545; }
+.fleetflow-route-agent .route-advisor-message, .fleetflow-route-agent .route-advisor-progress { border-color: #c2d4d4; background: #f1efed; }
+.fleetflow-route-agent .route-advisor-message > span { color: #697778; }
+.fleetflow-route-agent .route-agent-condition.bad { color: #3c4545; background: #fff8ea; }
+.fleetflow-route-agent .driver-status-recommendation.requires-alternate,
+.fleetflow-route-agent .customer-subscription-recommendation.requires-renewal,
+.fleetflow-route-agent .route-risk-recommendation.high-risk,
+.fleetflow-route-agent .route-risk-recommendation.unavailable { border-color: rgba(241, 177, 63, .48); border-left-color: #f1b13f; background: #fff8ea; }
+.fleetflow-route-agent .driver-status-recommendation.requires-alternate > b,
+.fleetflow-route-agent .customer-subscription-recommendation.requires-renewal > b,
+.fleetflow-route-agent .route-risk-recommendation.high-risk > b,
+.fleetflow-route-agent .route-risk-recommendation.unavailable > b { color: #3c4545; background: #f1efed; }
+@media (max-width: 600px) {
+  .fleetflow-route-agent[open] { width: calc(100vw - 20px); height: calc(100dvh - 20px); max-height: none; }
+  .fleetflow-route-agent[open] .fleetflow-route-agent-header { align-items: center; }
+  .route-agent-header-actions { gap: 5px; }
+  .route-agent-dialog-close { padding: 6px 8px; }
+  .route-agent-cost-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 601px) and (max-width: 1050px) { .route-agent-cost-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

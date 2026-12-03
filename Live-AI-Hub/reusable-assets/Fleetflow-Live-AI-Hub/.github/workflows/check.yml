@@ -1,0 +1,24 @@
+name: FleetFlow checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FleetFlow_AI_DDS_TF
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: FleetFlow_AI_DDS_TF/.node-version
+          cache: npm
+          cache-dependency-path: FleetFlow_AI_DDS_TF/package-lock.json
+      - run: npm ci
+      - run: npm run check:app-release

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">FleetFlow streamlined Deep Data Security use cases</title>
+  <desc id="desc">A role-based use case diagram showing Dispatcher, DDS Operator and Administrator interactions with the FleetFlow standalone application, supported by Oracle DDS and trusted evidence services.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fcfbf9"/><stop offset="1" stop-color="#f0ece7"/></linearGradient>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#292522"/><stop offset="1" stop-color="#49413c"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#312a25" flood-opacity=".14"/></filter>
+    <style>.t{font-family:Inter,Arial,sans-serif}.eyebrow{font-size:18px;letter-spacing:3px;font-weight:800}.title{font-size:43px;font-weight:800;letter-spacing:-1px}.head{font-size:26px;font-weight:800}.body{font-size:18px;font-weight:500}.small{font-size:15px;font-weight:800;letter-spacing:.8px}.use{fill:#fff;stroke:#d8d0c9;stroke-width:2}.line{fill:none;stroke:#91857d;stroke-width:3;stroke-linecap:round}.dash{fill:none;stroke:#b64739;stroke-width:3;stroke-dasharray:10 9;stroke-linecap:round}</style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect x="72" y="54" width="1776" height="128" rx="24" fill="url(#header)" filter="url(#shadow)"/>
+  <text x="120" y="105" class="t eyebrow" fill="#e6b8af">FLEETFLOW · ROLE-BASED USE CASES</text>
+  <text x="120" y="151" class="t title" fill="#fff">A smaller, clearer view of who does what</text>
+  <text x="1798" y="107" class="t small" fill="#ece4df" text-anchor="end">Standalone local delivery · 2026-11-12</text>
+
+  <!-- actors -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="303" width="250" height="480" rx="22" fill="#fff" stroke="#ded6cf" stroke-width="2"/>
+    <circle cx="220" cy="385" r="34" fill="#f7e6e1"/>
+    <path d="M201 409c5-26 33-26 38 0M220 375a14 14 0 1 0 0-28 14 14 0 0 0 0 28" fill="none" stroke="#a73c30" stroke-width="4" stroke-linecap="round"/>
+    <text x="220" y="459" class="t head" fill="#322d29" text-anchor="middle">Dispatcher</text>
+    <text x="220" y="490" class="t body" fill="#625a54" text-anchor="middle">Reviews and approves</text>
+    <line x1="128" y1="535" x2="312" y2="535" stroke="#e5ddd7" stroke-width="2"/>
+    <circle cx="220" cy="604" r="29" fill="#e9f0f4"/>
+    <path d="M204 624c4-22 28-22 32 0M220 598a12 12 0 1 0 0-24 12 12 0 0 0 0 24" fill="none" stroke="#3c637d" stroke-width="4" stroke-linecap="round"/>
+    <text x="220" y="670" class="t head" fill="#322d29" text-anchor="middle">DDS operator</text>
+    <text x="220" y="700" class="t body" fill="#625a54" text-anchor="middle">Uses scoped data</text>
+  </g>
+
+  <!-- application boundary -->
+  <rect x="430" y="236" width="1024" height="682" rx="30" fill="#f7f4f0" stroke="#d8d0c9" stroke-width="2"/>
+  <text x="472" y="285" class="t eyebrow" fill="#7c554a">FLEETFLOW STANDALONE APPLICATION</text>
+  <text x="1418" y="285" class="t small" fill="#786c64" text-anchor="end">React UI · DDS gateway · local API</text>
+  <g filter="url(#shadow)">
+    <rect x="493" y="345" width="258" height="116" rx="18" class="use"/><text x="622" y="393" class="t head" fill="#322d29" text-anchor="middle">Sign in securely</text><text x="622" y="424" class="t body" fill="#625a54" text-anchor="middle">Local-direct or OCI IAM</text>
+    <rect x="842" y="345" width="258" height="116" rx="18" class="use"/><text x="971" y="393" class="t head" fill="#322d29" text-anchor="middle">View operator queue</text><text x="971" y="424" class="t body" fill="#625a54" text-anchor="middle">DDS-scoped dispatch work</text>
+    <rect x="1191" y="345" width="205" height="116" rx="18" class="use"/><text x="1293" y="393" class="t head" fill="#322d29" text-anchor="middle">Fleet Agents</text><text x="1293" y="424" class="t body" fill="#625a54" text-anchor="middle">Read-only DDS query</text>
+    <rect x="493" y="583" width="258" height="116" rx="18" class="use"/><text x="622" y="631" class="t head" fill="#322d29" text-anchor="middle">Inspect evidence</text><text x="622" y="662" class="t body" fill="#625a54" text-anchor="middle">Route, risk, weather, cost</text>
+    <rect x="842" y="583" width="258" height="116" rx="18" class="use"/><text x="971" y="631" class="t head" fill="#a73c30" text-anchor="middle">Approve route</text><text x="971" y="662" class="t body" fill="#625a54" text-anchor="middle">Human decision + comments</text>
+    <rect x="1191" y="583" width="205" height="116" rx="18" class="use"/><text x="1293" y="631" class="t head" fill="#322d29" text-anchor="middle">Fleet Knowledge</text><text x="1293" y="662" class="t body" fill="#625a54" text-anchor="middle">Grounded answers</text>
+    <rect x="716" y="772" width="510" height="85" rx="18" fill="#fff7f4" stroke="#e3b6ac" stroke-width="2"/><text x="971" y="808" class="t head" fill="#8f2d23" text-anchor="middle">Change local DDS password</text><text x="971" y="835" class="t body" fill="#7b544d" text-anchor="middle">Signed-in user updates their own local Oracle end-user password</text>
+  </g>
+  <path d="M345 410H475M345 620H475" class="line"/>
+  <path d="M345 430H820V640H824M345 430H1158V402H1173M345 410H820V402H824M345 430H475V640" class="line"/>
+  <path d="M345 638H680V814H700" class="line"/>
+
+  <!-- supports -->
+  <g filter="url(#shadow)">
+    <rect x="1543" y="303" width="278" height="480" rx="22" fill="#fff" stroke="#ded6cf" stroke-width="2"/>
+    <text x="1575" y="362" class="t small" fill="#a73c30">POLICY ENFORCEMENT</text>
+    <text x="1575" y="401" class="t head" fill="#322d29">Oracle DDS</text>
+    <text x="1575" y="434" class="t body" fill="#625a54">End-user context</text><text x="1575" y="462" class="t body" fill="#625a54">Data grants</text>
+    <line x1="1575" y1="504" x2="1788" y2="504" stroke="#e5ddd7" stroke-width="2"/>
+    <text x="1575" y="550" class="t small" fill="#4c755c">EVIDENCE SERVICES</text>
+    <text x="1575" y="589" class="t head" fill="#322d29">Trusted sources</text>
+    <text x="1575" y="622" class="t body" fill="#625a54">Oracle links, ArcGIS,</text><text x="1575" y="650" class="t body" fill="#625a54">weather, OCI AI</text>
+  </g>
+  <path d="M1396 403H1525M1396 641H1525" class="dash"/>
+  <text x="1460" y="384" class="t small" fill="#a73c30" text-anchor="middle">ENFORCES</text><text x="1460" y="622" class="t small" fill="#4c755c" text-anchor="middle">SUPPORTS</text>
+  <rect x="95" y="964" width="1726" height="56" rx="15" fill="#312d2a"/>
+  <text x="958" y="999" class="t body" fill="#fff" text-anchor="middle">A DDS agent is not selected for a trip. The application uses DDS to govern authorized access, while the dispatcher owns the route decision.</text>
+</svg>
