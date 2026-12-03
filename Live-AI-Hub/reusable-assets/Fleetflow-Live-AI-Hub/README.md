@@ -4,9 +4,9 @@ Fleetflow Live AI Hub is a logistics control tower for dispatch teams. It brings
 
 | Location | Purpose |
 | --- | --- |
-| [FleetFlow_AI_DDS_TF](FleetFlow_AI_DDS_TF/README.md) | The Hub's local web application and API. |
-| [Terraform setup](docs/terraform/README.md) | Deploy Oracle from this repository root and configure the external data sources. |
-| [Database schemas](schemas/README.md) | Oracle ADMIN setup and the MongoDB, Azure SQL, and Databricks schemas and seeds. |
+| [FleetFlow_AI_DDS_TF](FleetFlow_AI_DDS_TF/) | The Hub's local web application and API. |
+| [Terraform setup](#deploy-a-new-database-with-terraform) | Deploy Oracle from the FleetFlow project root. |
+| [Database schemas](schemas/) | Oracle, MongoDB, Azure SQL, and Databricks schema and seed files. |
 
 [Open the standalone HTML guide](README.html).
 
@@ -16,7 +16,7 @@ Fleetflow Live AI Hub is a logistics control tower for dispatch teams. It brings
 2. **Compare routes and evidence.** Route Guide uses ArcGIS for the map, road routes, drive times, and geocoding. It samples weather along the route with Open-Meteo. When configured, Azure SQL supplies customer and order context, MongoDB supplies fleet and driver status, and Databricks supplies cost and lane risk analytics.
 3. **Review, approve, and reuse decisions.** Configured AI services can recommend a route or generate a trip review from the available evidence. A dispatcher chooses and approves the route. Oracle stores the selected route, review, and approver comments. Fleet Knowledge can search approved summaries after vector indexing and inference are configured.
 
-The packaged runtime uses a React frontend and one Node.js/Express process for the browser app and API. It connects to Oracle through node-oracledb Thin pools. Oracle Deep Data Security (DDS) scopes protected records to the authenticated operator, and `FLEETFLOWUSER` owns the routing and approval data. Oracle views and links expose configured external sources to the application. The map and weather services are called from the browser. [Architecture diagram](FleetFlow_AI_DDS_TF/design/diagrams/fleetflow-dds-architecture-v2.svg) · [Application and data flows](FleetFlow_AI_DDS_TF/README.md#application-and-data-flows)
+The packaged runtime uses a React frontend and one Node.js/Express process for the browser app and API. It connects to Oracle through node-oracledb Thin pools. Oracle Deep Data Security (DDS) scopes protected records to the authenticated operator, and `FLEETFLOWUSER` owns the routing and approval data. Oracle views and links expose configured external sources to the application. The map and weather services are called from the browser. [Architecture diagram](FleetFlow_AI_DDS_TF/design/diagrams/architecture.png) · [Personas](FleetFlow_AI_DDS_TF/design/diagrams/personas.png) · [State diagram](FleetFlow_AI_DDS_TF/design/diagrams/statediagram.png)
 
 The overview draws on `FleetFlow_AI_Control_Tower_HLD-v0.01.md` and describes the standalone runtime supplied in this release.
 
@@ -33,12 +33,12 @@ The default apply creates **one OCI database and three Terraform provisioning re
 | `terraform_data.routing_snapshot` | Optional restore of trip routing and summaries from a private snapshot supplied by the operator. |
 | `terraform_data.external_sources` | Optional Oracle links and projections for existing Azure SQL, MongoDB, and Databricks services. |
 
-The laptop web app starts separately with `npm run start:dds`. The stack provisions no app server, VCN, subnet, or external data service. After applying, run `terraform state list` in the repository root to see the resources for your deployment. [Terraform resource and output details](docs/terraform/README.md#resources-created)
+The laptop web app starts separately with `npm run start:dds`. The stack provisions no app server, VCN, subnet, or external data service. After applying, run `terraform state list` in the FleetFlow project root to see the resources for your deployment.
 
 ## Start locally with an existing LOGISTICSDB
 
 1. Install Node.js 24.10 or later in the 24.x series, npm 11 or later, and `unzip`. These terminal examples use macOS or Linux syntax. Windows users can run them in WSL.
-2. Ask your DBA for the Oracle Autonomous Database **instance wallet**, its password, and a TP service alias. Ask for a FleetFlow DDS operator account that has access to the `FLEETFLOWUSER` schema, and the two workload passwords. See [Oracle ADMIN setup](schemas/README.md) if those accounts or schema objects are missing.
+2. Ask your DBA for the Oracle Autonomous Database **instance wallet**, its password, and a TP service alias. Ask for a FleetFlow DDS operator account that has access to the `FLEETFLOWUSER` schema and the two workload passwords. If accounts or schema objects are missing, ask your DBA to provision them.
 3. From the ZIP's top-level directory, enter the app directory and extract the wallet into a private directory. Replace the example wallet ZIP path before running the commands.
 
    ```sh
@@ -92,15 +92,17 @@ The laptop web app starts separately with `npm run start:dds`. The stack provisi
 3. In the application's private `.env`, set `VITE_ARCGIS_TOKEN` to the key. `VITE_ARCGIS_API_KEY` is a fallback. Run `npm run build` and restart the application after changing it. The browser bundle embeds the key and exposes it to users. Use a browser key with the service and referrer restrictions above and keep `dist/` out of Git.
 4. Open a trip in Route Guide and check that live routes load. If ArcGIS rejects the request, check the key's expiry, privileges, and the referrer sent by the browser. When live routing is unavailable, FleetFlow can show route estimates.
 
-The map SDK, basemap, and route and geocoding endpoints are defined in the application's `src/components/RouteGuideMap.tsx`. For optional **Oracle-side routing metrics**, use a separate routing key stored as an Oracle credential. The browser key and the database credential are configured independently. [Oracle ArcGIS ACL and credential setup](schemas/README.md#optional-oracle-side-arcgis-routing)
+The map SDK, basemap, and routing and geocoding endpoints are defined in the application's `src/components/RouteGuideMap.tsx`. For optional **Oracle-side routing metrics**, use a separate routing key stored as an Oracle credential. [Oracle ArcGIS ACL script](schemas/oracle_atp/enable_fleetflow_arcgis_route_acl.mjs) · [Route metrics deployment script](schemas/oracle_atp/deploy_arcgis_route_metrics.mjs)
 
 ## Deploy a new database with Terraform
 
-Follow the [Terraform deployment guide](docs/terraform/README.md#deploy-the-infrastructure) to configure your OCI profile, review database sizing and costs, provision Oracle and DDS users, and download a wallet. After apply, follow the [laptop setup](docs/terraform/README.md#run-the-application-after-deployment) for `FleetFlow_AI_DDS_TF`. Terraform provisions Oracle. Start the local app after downloading the database wallet.
+From the FleetFlow project root, set your OCI profile, region, and compartment in `terraform.tfvars`. Review database sizing and costs before applying the stack to provision Oracle and DDS users. [Terraform configuration example](terraform.tfvars.example)
+
+After applying the stack, download the new database's instance wallet and follow the local setup instructions for `FleetFlow_AI_DDS_TF`. [Local application setup](#start-locally-with-an-existing-logisticsdb)
 
 ## Set up MongoDB, Azure SQL, and Databricks
 
-Create or select a development environment in each service, then follow the [external schema setup](docs/terraform/README.md#create-the-external-source-schemas). The included commands create and verify the MongoDB collections and the Azure SQL and Databricks tables. Use `--seed` to load demo data in dedicated environments. Follow the [Oracle link setup](docs/terraform/README.md#connect-existing-azure-sql-mongodb-and-databricks-sources) before enabling the linked catalog and lookup features in the application.
+Create or select a development environment in each service, then run the source provisioning script to create and verify the MongoDB collections and the Azure SQL and Databricks tables. Use `--seed` to load demo data in dedicated environments. Configure the Oracle links with the external sources configuration before enabling the linked catalog and lookup features in the application. [Source provisioning script](scripts/provision-sources.sh) · [External sources configuration example](external-sources.example.json)
 
 ## Use GitHub and preview the docs
 
@@ -108,4 +110,4 @@ From the extracted top-level directory, run `git init` to start a repository. Th
 
 GitHub renders the Markdown guides. Open `README.html` directly in a browser to read and navigate the guides offline.
 
-Run `npm run check:app-release` from `FleetFlow_AI_DDS_TF` to type-check, test, and build it. The Terraform guide includes the IaC validation commands.
+Run `npm run check:app-release` from `FleetFlow_AI_DDS_TF` to type-check, test, and build it. To check the Terraform configuration, run `terraform validate` from the FleetFlow project root after `terraform init`.
