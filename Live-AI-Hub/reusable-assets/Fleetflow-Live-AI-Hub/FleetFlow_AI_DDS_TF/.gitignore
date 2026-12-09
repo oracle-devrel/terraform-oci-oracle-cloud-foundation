@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.dds.example
+data/executive-dashboard-cache.json
+.fleetflow-runtime/

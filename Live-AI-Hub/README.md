@@ -19,6 +19,8 @@ The initial demo assets focus on two example experiences:
 
 - **CrossShield Insurance / FSI Hub** - demonstrates an AI-assisted insurance claims solution that connects claim, policy, customer, and supporting-document data to guide claims through policy verification, investigation, fraud scoring, and human review. Claims are routed according to configurable fraud thresholds, while authorised officers make the final acceptance or rejection decision. The solution combines an Oracle APEX application and Autonomous Database with grounded AI and RAG workflows, private Object Storage, and external Databricks data accessed through its Iceberg catalog.
 
+- **FleetFlow Live AI Hub Demo** - demonstrates an AI-assisted logistics control tower where dispatchers review shipment orders, compare routes using live weather and fleet data, and approve route decisions. Oracle Deep Data Security scopes each operator's access, and Oracle Autonomous AI Database records approvals.  
+
 More assets and reusable components will be added as the Live AI Hub evolves.
 
 

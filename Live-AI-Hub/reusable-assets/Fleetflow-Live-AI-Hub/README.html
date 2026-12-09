@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Fleetflow Live AI Hub</title><style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.65; }
+  body { margin: 0; }
+  main { box-sizing: border-box; max-width: 68rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; overflow-wrap: anywhere; }
+  h1, h2, h3 { line-height: 1.2; margin-top: 1.7em; }
+  h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 2.8rem); }
+  h2 { border-top: 1px solid color-mix(in srgb, CanvasText 24%, Canvas); padding-top: 1rem; }
+  a { color: LinkText; }
+  pre { overflow: auto; padding: 0.9rem; background: color-mix(in srgb, CanvasText 7%, Canvas); border-radius: 0.4rem; }
+  code { font-family: ui-monospace, monospace; font-size: 0.91em; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas); }
+  li + li { margin-top: 0.4rem; }
+  blockquote { margin-inline: 0; padding-inline: 1rem; border-inline-start: 3px solid color-mix(in srgb, CanvasText 30%, Canvas); }
+</style></head><body><main><h1 id="fleetflow-live-ai-hub">Fleetflow Live AI Hub</h1>
+<p>Fleetflow Live AI Hub is a logistics control tower for dispatch teams. It brings shipment orders, trip routing, live weather, fleet and driver status, customer and order context, and risk analytics into one workspace. Run it on a laptop with an existing <code>LOGISTICSDB</code> or provision a fresh Oracle Autonomous AI Database with Terraform.</p>
+<table><thead><tr><th>Location</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="FleetFlow_AI_DDS_TF/">FleetFlow_AI_DDS_TF</a></td><td>The Hub&#x27;s local web application and API.</td></tr><tr><td><a href="#deploy-a-new-database-with-terraform">Terraform setup</a></td><td>Deploy Oracle from the FleetFlow project root.</td></tr><tr><td><a href="schemas/">Database schemas</a></td><td>Oracle, MongoDB, Azure SQL, and Databricks schema and seed files.</td></tr></tbody></table>
+<h2 id="what-the-application-does">What the application does</h2>
+<ol>
+<li><strong>Find trips that need attention.</strong> The Home dashboard and Dispatch Queue show the operator&#x27;s assigned work. Shipment Orders supports finding, confirming, and holding orders.</li>
+<li><strong>Compare routes and evidence.</strong> Route Guide uses ArcGIS for the map, road routes, drive times, and geocoding. It samples weather along the route with Open-Meteo. When configured, Azure SQL supplies customer and order context, MongoDB supplies fleet and driver status, and Databricks supplies cost and lane risk analytics.</li>
+<li><strong>Review, approve, and reuse decisions.</strong> Configured AI services can recommend a route or generate a trip review from the available evidence. A dispatcher chooses and approves the route. Oracle stores the selected route, review, and approver comments. Fleet Knowledge can search approved summaries after vector indexing and inference are configured.</li>
+</ol>
+<p>The packaged runtime uses a React frontend and one Node.js/Express process for the browser app and API. It connects to Oracle through node-oracledb Thin pools. Oracle Deep Data Security (DDS) scopes protected records to the authenticated operator, and <code>FLEETFLOWUSER</code> owns the routing and approval data. Oracle views and links expose configured external sources to the application. The map and weather services are called from the browser. <a href="FleetFlow_AI_DDS_TF/design/diagrams/architecture.png">Architecture diagram</a> · <a href="FleetFlow_AI_DDS_TF/design/diagrams/personas.png">Personas</a> · <a href="FleetFlow_AI_DDS_TF/design/diagrams/statediagram.png">State diagram</a></p>
+<p>The overview draws on <a href="Design/FleetFlow_AI_Control_Tower_HLD-v0.01.md">FleetFlow_AI_Control_Tower_HLD-v0.01.md</a> and describes the standalone runtime supplied in this release.</p>
+<h2 id="what-terraform-creates">What Terraform creates</h2>
+<p>The default apply creates <strong>one OCI database and three Terraform provisioning records</strong>. The records run local scripts against that database.</p>
+<table><thead><tr><th>Resource</th><th>What is created or configured</th></tr></thead><tbody><tr><td><code>oci_database_autonomous_database.logistics</code></td><td>One Oracle Autonomous AI Database Serverless 26ai instance for OLTP in the configured OCI region and compartment. The default database name is <code>LOGISTICSDB</code>. It uses 4 ECPUs and 1,024 GB of storage with autoscaling disabled. Its public endpoint requires mutual TLS, a database wallet, and database credentials.</td></tr><tr><td><code>terraform_data.fleetflow_schema</code></td><td>The <code>FLEETFLOWUSER</code> schema, transport and routing objects, approval records, DDS roles and grants, and vector worker objects. Demo transport and reference data load by default.</td></tr><tr><td><code>terraform_data.source_schema_compatibility</code></td><td>After the base FleetFlow schema is installed, this step reproduces selected objects from the original <code>LOGISTICSDB</code> schema. It creates the <code>FSI_RUNTIME_CONFIG</code> table, installs a trip-summary embedding function and lookup functions for Azure SQL customers, Databricks trip risk, and MongoDB driver status, and makes <code>FF_AI_AGENT_REVIEW_CONTEXT.CREATED_BY_USERNAME</code> nullable. The lookups return <code>UNAVAILABLE</code> until their external sources are connected. <a href="schemas/oracle_atp/038_source_schema_compatibility.sql">Migration SQL</a></td></tr><tr><td><code>terraform_data.operator_passwords</code></td><td>Initial sign-in passwords for the two demo operators. It initializes the indexer and driver adapter passwords when those workload users have no password.</td></tr><tr><td><code>terraform_data.routing_snapshot</code></td><td>Optional restore of trip routing and summaries from a private snapshot supplied by the operator.</td></tr><tr><td><code>terraform_data.external_sources</code></td><td>Optional Oracle links and projections for existing Azure SQL, MongoDB, and Databricks services.</td></tr></tbody></table>
+<p>The laptop web app starts separately with <code>npm run start:dds</code>. The stack provisions no app server, VCN, subnet, or external data service. After applying, run <code>terraform state list</code> in the FleetFlow project root to see the resources for your deployment.</p>
+<h2 id="start-locally-with-an-existing-logisticsdb">Start locally with an existing LOGISTICSDB</h2>
+<ol>
+<li>
+<p>Install Node.js 24.10 or later in the 24.x series, npm 11 or later, and <code>unzip</code>. These terminal examples use macOS or Linux syntax. Windows users can run them in WSL.</p>
+</li>
+<li>
+<p>Ask your DBA for the Oracle Autonomous Database <strong>instance wallet</strong>, its password, and a TP service alias. Ask for a FleetFlow DDS operator account that has access to the <code>FLEETFLOWUSER</code> schema and the two workload passwords. If accounts or schema objects are missing, ask your DBA to provision them.</p>
+</li>
+<li>
+<p>From the ZIP&#x27;s top-level directory, enter the app directory and extract the wallet into a private directory. Replace the example wallet ZIP path before running the commands.</p>
+<pre><code class="language-sh">cd FleetFlow_AI_DDS_TF
+umask 077
+mkdir -p .fleetflow-runtime/wallet-logisticsdb
+unzip /path/to/Wallet_LOGISTICSDB.zip -d .fleetflow-runtime/wallet-logisticsdb
+chmod -R go-rwx .fleetflow-runtime/wallet-logisticsdb
+cp -n .env.example .env
+chmod 600 .env
+pwd -P
+</code></pre>
+</li>
+<li>
+<p>Edit the application&#x27;s <code>.env</code>. Use the wallet directory&#x27;s absolute path without <code>~</code>. The example file covers every setting in this table.</p>
+<table><thead><tr><th>Setting</th><th>What to set</th></tr></thead><tbody><tr><td><code>FLEETFLOW_ORACLE_DB_CONNECT</code></td><td>The TP alias from <code>tnsnames.ora</code>, usually <code>logisticsdb_tp</code>. A quoted single-line mTLS descriptor also works.</td></tr><tr><td><code>FLEETFLOW_ORACLE_TNS_ADMIN</code></td><td>Absolute path to the extracted wallet directory containing <code>tnsnames.ora</code> and <code>ewallet.pem</code>.</td></tr><tr><td><code>FLEETFLOW_ORACLE_WALLET_PASSWORD</code></td><td>Your instance-wallet password.</td></tr><tr><td><code>FLEETFLOW_DDS_LOCAL_USERS</code></td><td>Comma-separated DDS operator emails provisioned by your DBA. The demo defaults are <code>operator1@mail.com,operator2@mail.com</code>.</td></tr><tr><td><code>FLEETFLOW_INDEXER_PASSWORD</code>, <code>FLEETFLOW_DRIVER_ADAPTER_PASSWORD</code></td><td>Passwords for <code>FF_VECTOR_INDEXER</code> and <code>FF_DRIVER_ADAPTER</code>. The indexer connection backs <code>/ready</code>.</td></tr><tr><td><code>SESSION_SECRET</code></td><td>Generate a unique value with <code>openssl rand -hex 32</code> and set it here.</td></tr><tr><td><code>PORT</code>, <code>APP_ORIGIN</code></td><td>Defaults are <code>3000</code> and <code>http://127.0.0.1:3000</code>. If you change the port, update the origin to match.</td></tr></tbody></table>
+</li>
+<li>
+<p>Build and start the local HTTP server from the selected app directory.</p>
+<pre><code class="language-sh">npm ci
+npm run build
+npm run start:dds
+</code></pre>
+<p>Open <a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a> or your configured <code>APP_ORIGIN</code>. Sign in with your DDS operator email and password. The operator queries the <code>FLEETFLOWUSER</code> schema under DDS grants. The schema owner account is used for administration and SQL checks, while the web sign-in uses the operator identity. No separate static HTTP server is needed for the application.</p>
+</li>
+<li>
+<p>In another terminal, verify the process and the Oracle workload connection.</p>
+<pre><code class="language-sh">curl -fsS http://127.0.0.1:3000/health
+curl -fsS http://127.0.0.1:3000/ready
+</code></pre>
+<p>If <code>/health</code> succeeds and <code>/ready</code> fails, check the TP alias, wallet directory, wallet password, network access, and indexer password. If you have SQLcl and owner access, <code>export TNS_ADMIN=/absolute/path/to/wallet</code> followed by <code>sql FLEETFLOWUSER@logisticsdb_tp</code> prompts for the schema owner password and checks the wallet and database service independently. Stop the foreground server with Ctrl+C. For a background instance, use <code>./fleetflow.sh start</code>, <code>./fleetflow.sh status</code>, <code>./fleetflow.sh verify</code>, and <code>./fleetflow.sh stop</code> from the app directory.</p>
+</li>
+</ol>
+<h2 id="configure-arcgis-apis">Configure ArcGIS APIs</h2>
+<p><strong>Yes. The person provisioning ArcGIS needs an account before creating an API key for FleetFlow.</strong> Sign up for <a href="https://location.arcgis.com/">ArcGIS Location Platform</a> or use a qualifying ArcGIS Online organization account with developer credential privileges. FleetFlow users sign in to FleetFlow. The browser uses the configured ArcGIS key for service requests. <a href="https://developers.arcgis.com/documentation/security-and-authentication/api-key-authentication/tutorials/create-an-api-key/location-platform/">Esri Location Platform key setup</a> · <a href="https://developers.arcgis.com/documentation/security-and-authentication/api-key-authentication/tutorials/create-an-api-key/online/">Esri ArcGIS Online key setup</a></p>
+<ol>
+<li>In your Esri portal, open <strong>Content</strong>, choose <strong>New item</strong>, then <strong>Developer credentials</strong> and <strong>API key credentials</strong>. If using ArcGIS Online, your organization administrator can grant the permissions to generate keys and assign privileges to OAuth applications.</li>
+<li>Grant the Location Services privileges for <strong>Basemap Styles</strong>, <strong>Routing (directions and routes)</strong>, and <strong>Geocoding (not stored)</strong>, or their equivalent labels in your portal. Review your account&#x27;s billing and usage limits. Set an expiry and add the browser origin you will actually use to the allowed referrers, for example <code>http://127.0.0.1:3000</code>. Use the configured port and hostname. Save the item and copy the generated key.</li>
+<li>In the application&#x27;s private <code>.env</code>, set <code>VITE_ARCGIS_TOKEN</code> to the key. <code>VITE_ARCGIS_API_KEY</code> is a fallback. Run <code>npm run build</code> and restart the application after changing it. The browser bundle embeds the key and exposes it to users. Use a browser key with the service and referrer restrictions above and keep <code>dist/</code> out of Git.</li>
+<li>Open a trip in Route Guide and check that live routes load. If ArcGIS rejects the request, check the key&#x27;s expiry, privileges, and the referrer sent by the browser. When live routing is unavailable, FleetFlow can show route estimates.</li>
+</ol>
+<p>The map SDK, basemap, and routing and geocoding endpoints are defined in the application&#x27;s <code>src/components/RouteGuideMap.tsx</code>. For optional <strong>Oracle-side routing metrics</strong>, use a separate routing key stored as an Oracle credential. <a href="schemas/oracle_atp/enable_fleetflow_arcgis_route_acl.mjs">Oracle ArcGIS ACL script</a> · <a href="schemas/oracle_atp/deploy_arcgis_route_metrics.mjs">Route metrics deployment script</a></p>
+<h2 id="deploy-a-new-database-with-terraform">Deploy a new database with Terraform</h2>
+<p>From the FleetFlow project root, set your OCI profile, region, and compartment in <code>terraform.tfvars</code>. Review database sizing and costs before applying the stack to provision Oracle and DDS users. <a href="terraform.tfvars.example">Terraform configuration example</a></p>
+<p>After applying the stack, download the new database's instance wallet and follow the local setup instructions for <code>FleetFlow_AI_DDS_TF</code>. <a href="#start-locally-with-an-existing-logisticsdb">Local application setup</a></p>
+<h2 id="set-up-mongodb-azure-sql-and-databricks">Set up MongoDB, Azure SQL, and Databricks</h2>
+<p>Create or select a development environment in each service, then run the source provisioning script to create and verify the MongoDB collections and the Azure SQL and Databricks tables. Use <code>--seed</code> to load demo data in dedicated environments. Configure the Oracle links with the external sources configuration before enabling the linked catalog and lookup features in the application. <a href="scripts/provision-sources.sh">Source provisioning script</a> · <a href="external-sources.example.json">External sources configuration example</a></p>
+</main></body></html>

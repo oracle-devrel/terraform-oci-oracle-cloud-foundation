@@ -1,0 +1,48 @@
+{
+  "name": "fleetflow-ai-dds-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FleetFlow Live AI Hub \u2014 FleetFlow Control Tower with OCI IAM and Oracle Deep Data Security.",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "node server/start-dds-stack.mjs",
+    "dev:dds": "node --watch server/start-dds-stack.mjs",
+    "start:dds": "node server/start-dds-stack.mjs",
+    "build": "tsc -b && vite build",
+    "test": "npm run test:app",
+    "test:app": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser-acceptance.smoke.mjs",
+    "check:dds": "node --check server/dds-gateway.mjs && node --check server/end-user-oracle.mjs && node --check server/server.mjs && node --check server/start-dds-stack.mjs && node --check server/fleetflow-ai-agent.mjs && node --check server/approval-evidence.mjs && node --check server/verify-oracle-release.mjs",
+    "check:oracle-release": "node server/verify-oracle-release.mjs",
+    "check:select-ai": "node server/verify-oracle-release.mjs --select-ai",
+    "check:staging-reads": "node server/verify-staging-reads.mjs",
+    "check:app-release": "npm run check:dds && tsc --noEmit && npm run test:app && npm run build",
+    "check:release": "npm run check:app-release"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "jose": "^6.1.0",
+    "oci-sdk": "^2.131.2",
+    "oracledb": "^26.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^5.7.2",
+    "vite": "6.4.6"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1"
+  },
+  "engines": {
+    "node": ">=24.10.0 <25",
+    "npm": ">=11"
+  }
+}
