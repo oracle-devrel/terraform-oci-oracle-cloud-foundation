@@ -1,0 +1,49 @@
+{
+  "owner": [
+    "001_transport_schema.sql",
+    "002_transport_views.sql",
+    "003_transport_api.pks",
+    "004_transport_api.pkb",
+    "005_json_duality_views.sql",
+    "009_route_routing_schema.sql",
+    "010_shipping_locations.sql",
+    "014_ai_agent_review_approval.sql",
+    "015_trip_summary_vector_rag.sql",
+    "017_trip_summary_llm_cache.sql",
+    "022_dds_agent_approval_attribution.sql",
+    "023_arcgis_route_metrics.sql",
+    "024_fleetflow_dds_employee_schema.sql",
+    "028_route_customer_operator_confirmed_trip_protection.sql",
+    "029_trip_routing_operator_trigger_recursion_fix.sql",
+    "032_shipment_order_hold_status.sql",
+    "013_fleetflow_ai_agent.sql",
+    "021_fleetflow_trip_status_agent.sql",
+    "036_fleetflow_worker_maintenance.sql"
+  ],
+  "admin": [
+    "025_fleetflow_dds_local_direct_logon.sql",
+    "033_fleetflow_ai_agent_current_customer_dds.sql",
+    "034_fleetflow_pooled_dds.sql",
+    "035_fleetflow_approval_integrity.sql"
+  ],
+  "external": [
+    "007_crm_azure_views.sql",
+    "012_customer_account_api.sql",
+    "034_fleetflow_pooled_dds.sql",
+    "037_fleetflow_lookup_projections.sql"
+  ],
+  "dependencies": [
+    "031_trip_summary_vector_scheduler.sql",
+    "006_transport_seed.sql",
+    "reference-seed.mjs",
+    "customers.csv",
+    "drivers.csv",
+    "equipments.csv"
+  ],
+  "integrationSections": {
+    "013_fleetflow_ai_agent.sql": 2,
+    "021_fleetflow_trip_status_agent.sql": 2,
+    "025_fleetflow_dds_local_direct_logon.sql": 1,
+    "034_fleetflow_pooled_dds.sql": 4
+  }
+}

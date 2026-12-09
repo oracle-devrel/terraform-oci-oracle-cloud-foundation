@@ -1,0 +1,14 @@
+region              = "us-chicago-1"
+compartment_ocid    = "ocid1.compartment.oc1..replace_me"
+oci_config_profile  = "DEFAULT"
+
+# Set a unique database name when LOGISTICSDB is already in use.
+# db_name = "FLEETFLOWDB"
+
+FLEETFLOW_DDS_LOCAL_USERS = "operator1@mail.com,operator2@mail.com"
+# A fresh checkout uses demo schema/fixtures. Supply a private path to restore routing history.
+routing_snapshot_file = null
+
+# Inject TF_VAR_db_admin_password, TF_VAR_fleetflow_schema_password, and
+# TF_VAR_DDS_LOCAL_USER_PASSWORD securely. The last value is shared by both operators.
+# external_sources_config_file = "external-sources.local.json"
